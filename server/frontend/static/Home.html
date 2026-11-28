@@ -7,7 +7,19 @@
 <script>
 
 const logout = async (e) => {
-//Include the code for logout here.
+let logout_url_with_port = window.location.origin + "/djangoapp/logout";
+let logout = await fetch(logout_url_with_port, {
+method: "GET",
+});
+let result = await logout.json();
+if (result) {
+let username = sessionStorage.getItem("username");
+sessionStorage.removeItem("username");
+alert("Logging out " + username)
+window.location.href = window.location.origin;
+} else {
+alert("Logout failed")
+}
 };
 
 let checkSession = ()=>{
@@ -16,7 +28,7 @@ let checkSession = ()=>{
   if (curr_user && curr_user !== "") {
     document.getElementById("loginlogout").innerHTML = 
     '<span class="homepage_links">' + curr_user +'</span>' +
-    '<a class="homepage_links" onclick="logout()" href="/">Logout</a>'
+    '<a class="homepage_links" onclick="logout(); return false;" href="/">Logout</a>'
   } else {
     document.getElementById("loginlogout").innerHTML = 
     '<a class="homepage_links" href="/login">Login</a>'+
