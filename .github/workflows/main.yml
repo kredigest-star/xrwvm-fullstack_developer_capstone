@@ -1,0 +1,45 @@
+name: 'Lint Code'
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+
+jobs:
+  lint_python:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v3
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+      - name: Install flake8
+        run: pip install flake8
+      - name: Lint Python code
+        run: |
+          cd server
+          flake8 .
+      - name: Linting completed successfully
+        run: echo Python linting completed successfully
+  lint_js:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v3
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+      - name: Install JSHint
+        run: |
+          cd server/database
+          npm install jshint
+      - name: Lint JavaScript code
+        run: |
+          cd server/database
+          npx jshint *.js
+      - name: Linting completed successfully
+        run: echo JavaScript linting completed successfully
