@@ -31,4 +31,8 @@ def initiate():
         ("Kluger", "SUV", 2023, 4),
     ]
     for name, typ, year, idx in car_model_data:
-        CarModel.objects.create(name=name, type=typ, year=year, car_make=makes[idx])
+        CarModel.objects.create(
+            name=name,
+            type=typ,
+            year=year,
+            car_make=makes[idx])
